@@ -321,3 +321,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Gate on deterministic replay, bounded traversal, correct units and policy checks; no live revenue loss is verified.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Meta advertiser dependency simulation.** Reuse models.py, store.py, retrieval.py, simulation.py, workflow.py and policy.py. Model explicit advertiser-owned dependencies and hypothetical disruption coefficients, not Meta delivery algorithms.
+
+Independent proposed adaptations; no live Meta integration, official affiliation, internal architecture or measured outcomes claimed. Validate API version, app review, permissions and platform terms before implementing.
+
+### 01. Measurement dependency network
+
+![GraphSimAI: Measurement dependency network](docs/graphics/meta-facebook/01-measurement-dependency-network.svg)
+
+**Concept and step-by-step workflow:** Model how browser/server event ingestion supports measurement and downstream reporting. Edge weights represent supplied impact assumptions.
+
+**Diagram reading guide:** Browser event stream → Event gateway; Server event stream → Event gateway; Event gateway → Conversion report; Conversion report → Budget planner; Conversion report → Revenue dashboard. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Extend typed graph schema with measurement dependency types; store versioned weights and source evidence.
+
+**Expected outputs, failure handling and validation:** Reject invalid weights and unknown links; no private Meta infrastructure mapping.
+
+### 02. Event loss intervention
+
+![GraphSimAI: Event loss intervention](docs/graphics/meta-facebook/02-event-loss-intervention.svg)
+
+**Concept and step-by-step workflow:** Define severity, duration and affected node explicitly. Separate event loss from reporting delay and compile deterministic simulation input.
+
+**Diagram reading guide:** Select event gateway → Specify loss fraction → Specify time window → Pin graph revision → Compile scenario. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse simulation.py intervention contract; add domain-specific delay/loss parameters only after validation.
+
+**Expected outputs, failure handling and validation:** Invalid probability, duration or graph revision rejects run; no real outage is induced.
+
+### 03. Weighted propagation paths
+
+![GraphSimAI: Weighted propagation paths](docs/graphics/meta-facebook/03-weighted-propagation-paths.svg)
+
+**Concept and step-by-step workflow:** Propagate effects across weighted paths, reconcile shared dependencies according to model rules, summarize assumptions and uncertainty.
+
+**Diagram reading guide:** Gateway degradation → Direct reporting impact; Gateway degradation → Delayed measurement; Direct reporting impact → Combined modeled consequence; Delayed measurement → Combined modeled consequence. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse propagation and finance logic; introduce explicit units and avoid double counting measurement versus actual purchase loss.
+
+**Expected outputs, failure handling and validation:** Test diamond graph and zero degradation; report modeled impact only.
+
+### 04. Measurement recovery windows
+
+![GraphSimAI: Measurement recovery windows](docs/graphics/meta-facebook/04-measurement-recovery-windows.svg)
+
+**Concept and step-by-step workflow:** Simulate event delay over explicit time buckets, compare recovered versus permanently missing observations, and preserve baseline assumptions.
+
+**Diagram reading guide:** Healthy window → Hypothetical disruption → Backlog builds → Recovery starts → Catch-up window. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Extend time-window scenario types and reporting latency mapping; use deterministic seeded fixtures.
+
+**Expected outputs, failure handling and validation:** Test zero duration and full catch-up; no calibrated recovery estimate claimed.
+
+### 05. Placement sensitivity scenarios
+
+![GraphSimAI: Placement sensitivity scenarios](docs/graphics/meta-facebook/05-placement-sensitivity-scenarios.svg)
+
+**Concept and step-by-step workflow:** Sweep independently supplied response and disruption assumptions, inspect sensitivity across placement scenarios without claiming auction knowledge.
+
+**Diagram reading guide:** Independent dimensions: Feed exposure proxy; Reels exposure proxy; Message-ad response; Delay assumption; Shared dependency; Downside range. No measured values are implied.
+
+**How to adapt the current repository:** Reuse scenario comparison and history; add explicit placement response coefficients and provenance.
+
+**Expected outputs, failure handling and validation:** All scenarios use same baseline; no observed causal performance or Meta algorithm simulation.
+
+### 06. Scenario evidence and model join
+
+![GraphSimAI: Scenario evidence and model join](docs/graphics/meta-facebook/06-scenario-evidence-and-model-join.svg)
+
+**Concept and step-by-step workflow:** Retrieve related evidence independently of numeric assumptions, validate both, run simulator and replay result before review.
+
+**Diagram reading guide:** What-if request → Retrieve dependency paths; What-if request → Validate model parameters; Retrieve dependency paths → Deterministic simulation; Validate model parameters → Deterministic simulation; Deterministic simulation → Review result. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse workflow.py fan-in/evaluator; add source-qualified Meta reporting context without LLM-generated coefficients.
+
+**Expected outputs, failure handling and validation:** Unsupported parameters and stale evidence refuse output.
+
+### 07. Meta aggregate mapping
+
+![GraphSimAI: Meta aggregate mapping](docs/graphics/meta-facebook/07-meta-aggregate-mapping.svg)
+
+**Concept and step-by-step workflow:** Normalize reporting time, metric definitions, account scope and advertiser service IDs; stage immutable graph snapshot.
+
+**Diagram reading guide:** Authorized Insights → Owned telemetry → Time and account map → Graph projection → Scenario report. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Add a separate read adapter beside neo4j_adapter.py; graph storage remains independent.
+
+**Expected outputs, failure handling and validation:** Reject partial import and mismatched metric grain; no internal platform data.
+
+### 08. Simulation change review
+
+![GraphSimAI: Simulation change review](docs/graphics/meta-facebook/08-simulation-change-review.svg)
+
+**Concept and step-by-step workflow:** Review modeled consequences and constraints, bind decision to revision and export a manual change plan.
+
+**Diagram reading guide:** Hypothesis created → Scenario replayed → Risk reviewed → Independent approval → Manual export. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse policy.py and durable outbox; add advertiser-side proposal types, not Ads write operations.
+
+**Expected outputs, failure handling and validation:** No automatic rollback or bid adjustment; test stale and duplicate reviews.
+
+Official references: [Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [Meta developer docs](https://developers.facebook.com/docs/).
