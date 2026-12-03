@@ -504,3 +504,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** No measured Azure reliability or revenue impact; numerical assumptions fully disclosed.
 
 References: [Azure Resource Graph](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview) · [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
+
+## Amazon / AWS engineering — repository-specific visual gallery
+
+**AWS infrastructure dependency simulation.** Reuse models.py, store.py, retrieval.py, simulation.py, workflow.py and policy.py; AWS inventory supplies context and model coefficients remain explicit assumptions.
+
+Independent adaptation designs; no internal Amazon architecture, live access, deployment or measured outcomes claimed. Verify region, IAM and API compatibility before implementation.
+
+### 01. AWS dependency projection
+
+![GraphSimAI: AWS dependency projection](docs/graphics/amazon-aws/01-aws-dependency-projection.svg)
+
+**Concept and step-by-step workflow:** Represent explicit dependency graph with source ARN, account and version; assign influence weights with declared units.
+
+**Diagram reading guide:** Application load balancer → ECS or EKS service → SQS queue → RDS dependency → Business metric. Arrows describe processing order; parallel tasks and alternatives follow the workflow explanation.
+
+**How to adapt the current repository:** Extend typed node/edge schema and store snapshots; optionally evaluate Neptune graph adapter separately from existing persistence.
+
+**Expected outputs, failure handling and validation:** Reject invalid weights and unknown links; resource inventory alone does not prove dependency.
+
+### 02. Hypothetical availability-zone disruption
+
+![GraphSimAI: Hypothetical availability-zone disruption](docs/graphics/amazon-aws/02-hypothetical-availability-zone-disruption.svg)
+
+**Concept and step-by-step workflow:** Compile typed capacity or delay perturbation against reviewed topology; distinguish queue backlog from permanently lost work.
+
+**Diagram reading guide:** Select resource → Specify severity → Specify duration → Pin revision → Compile intervention. Arrows describe processing order; parallel tasks and alternatives follow the workflow explanation.
+
+**How to adapt the current repository:** Reuse simulation.py intervention validation and add scenario types with explicit units and allowed ranges.
+
+**Expected outputs, failure handling and validation:** No actual AWS disruption or fault injection; invalid parameters rejected.
+
+### 03. Weighted impact propagation
+
+![GraphSimAI: Weighted impact propagation](docs/graphics/amazon-aws/03-weighted-impact-propagation.svg)
+
+**Concept and step-by-step workflow:** Propagate explicit weights along bounded paths, reconcile shared edges according to model rules and compare baseline.
+
+**Diagram reading guide:** Degraded component → Direct impact paths → Shared dependency paths → Combine modeled effects → Conditional outcome. Arrows describe processing order; parallel tasks and alternatives follow the workflow explanation.
+
+**How to adapt the current repository:** Reuse deterministic propagation logic; add latency and queue-delay fixtures without mixing units or double counting.
+
+**Expected outputs, failure handling and validation:** Test diamond graph and zero intervention; no calibrated outage prediction.
+
+### 04. Telemetry and parameter review
+
+![GraphSimAI: Telemetry and parameter review](docs/graphics/amazon-aws/04-telemetry-and-parameter-review.svg)
+
+**Concept and step-by-step workflow:** Distinguish observations from causal effect; document source and uncertainty for every modeled coefficient.
+
+**Diagram reading guide:** CloudWatch observations → Approved experiment data → Assumption check → Versioned coefficients → Scenario inputs. Arrows describe processing order; parallel tasks and alternatives follow the workflow explanation.
+
+**How to adapt the current repository:** Add read-only CloudWatch adapter beside graph store; preserve explicit model parameters rather than learn from arbitrary LLM text.
+
+**Expected outputs, failure handling and validation:** Missing data stays hypothetical; no internal AWS service behavior inferred.
+
+### 05. Recovery scenario comparison
+
+![GraphSimAI: Recovery scenario comparison](docs/graphics/amazon-aws/05-recovery-scenario-comparison.svg)
+
+**Concept and step-by-step workflow:** Run hypothetical alternatives on same baseline, compare sensitivity and constraint violations, record exact parameters.
+
+**Diagram reading guide:** Pinned baseline → Zone-loss scenario → Capacity reduction scenario → Compare modeled outputs → Review proposal. Arrows describe processing order; parallel tasks and alternatives follow the workflow explanation.
+
+**How to adapt the current repository:** Reuse scenario history and policy.py review boundary; add AWS availability architecture labels and manual export.
+
+**Expected outputs, failure handling and validation:** No automatic failover or scaling; stale review rejected.
+
+### 06. Simulation replay tests
+
+![GraphSimAI: Simulation replay tests](docs/graphics/amazon-aws/06-simulation-replay-tests.svg)
+
+**Concept and step-by-step workflow:** Verify deterministic replay, graph bounds and units; run fixed parameter sweeps and compare exact fixture outputs.
+
+**Diagram reading guide:** Synthetic graph → Single edge → Shared paths → Recovery assumption → Invariant report. Arrows describe processing order; parallel tasks and alternatives follow the workflow explanation.
+
+**How to adapt the current repository:** Extend current tests with mock inventory and telemetry; evaluate optional Neptune adapter independently.
+
+**Expected outputs, failure handling and validation:** No actual availability improvement or AWS benchmark claimed.
+
+References: [Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) · [Neptune Analytics](https://docs.aws.amazon.com/neptune-analytics/latest/userguide/what-is-neptune-analytics.html) · [AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/).
