@@ -171,44 +171,86 @@ python -m examples.run_scenario
 
 The supplied local verification report records actual execution in the authoring environment. Native LangGraph parity is skipped if unavailable. The GitHub Actions workflow installs native dependencies and runs it; CI has not been executed here. PostgreSQL, Neo4j, live LLM/MCP, Docker and browser E2E tests require external runtime verification. See `docs/OPERATIONS.md` for production readiness work. Dependency ranges are not a fully resolved lockfile.
 
-## Google Ads applicability — proposed reference design
+## Google Ads engineering — repository-specific visual design gallery
 
-![Google Ads dependency simulation: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+Advertising dependency impact simulator. Existing weighted enterprise dependency graph and explicit what-if interventions; proposed advertising measurement scenario extension. The ten diagrams below are independent conceptual proposals; they do not claim Google integration, deployment, measured results or affiliation.
 
-Model hypothetical tracking or delivery failures; results depend on explicit assumptions. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
+### 01. Weighted impact graph
 
-## Google Ads engineering — detailed visual reference gallery
+![GraphSimAI: Weighted impact graph](docs/graphics/google-ads/01-system-architecture.svg)
 
-Eight conceptual diagrams show proposed adaptations, not deployed Google integrations or measured results.
+**Concept and architecture.** Weights are supplied assumptions, not fitted Google Ads causal coefficients.
 
-### End-to-end reference architecture
+**How to read it.** Nodes represent domain entities; links are proposed dependencies or associations. Components: Event collector; Conversion processing; Campaign reports; Budget planning; Business dashboard; Revenue estimate.
 
-![End-to-end reference architecture](docs/graphics/google-ads/01-system-architecture.svg)
+### 02. Intervention compiler
 
-### Typed advertising knowledge graph
+![GraphSimAI: Intervention compiler](docs/graphics/google-ads/02-knowledge-graph.svg)
 
-![Typed advertising knowledge graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+**Concept and architecture.** Explicitly define affected service and intervention rather than infer values from prose.
 
-### Bounded multi-agent reasoning
+**How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Service degradation; Magnitude and duration; Pinned graph revision; Propagation parameters; Scenario request.
 
-![Bounded multi-agent reasoning](docs/graphics/google-ads/03-agent-workflow.svg)
+### 03. Propagation and accumulation
 
-### Data ingestion and freshness
+![GraphSimAI: Propagation and accumulation](docs/graphics/google-ads/03-agent-workflow.svg)
 
-![Data ingestion and freshness](docs/graphics/google-ads/04-data-pipeline.svg)
+**Concept and architecture.** Avoid double counting dependent paths; use documented aggregation assumptions.
 
-### Security and human approval
+**How to read it.** Branches represent separate inputs or analyses that must be reconciled at the downstream stage. Components: Tracking degradation; Direct conversion effect; Reporting delay; Modeled total impact.
 
-![Security and human approval](docs/graphics/google-ads/05-governance.svg)
+### 04. Time-window sensitivity
 
-### GraphRAG evaluation and SLO plan
+![GraphSimAI: Time-window sensitivity](docs/graphics/google-ads/04-data-pipeline.svg)
 
-![GraphRAG evaluation and SLO plan](docs/graphics/google-ads/06-evaluation.svg)
+**Concept and architecture.** Separate delay from permanent measurement loss; simulate explicit duration.
 
-### Advertising decision walkthrough
+**How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Baseline window; Start degradation; Sustained impact; Recovery; Post-window totals.
 
-![Advertising decision walkthrough](docs/graphics/google-ads/07-use-case.svg)
+### 05. Scenario comparison matrix
 
-### Google Cloud deployment blueprint
+![GraphSimAI: Scenario comparison matrix](docs/graphics/google-ads/05-governance.svg)
 
-![Google Cloud deployment blueprint](docs/graphics/google-ads/08-cloud-deployment.svg)
+**Concept and architecture.** Hypothetical sensitivity grid, not observed loss or calibrated prediction.
+
+**How to read it.** Compare the distinct criteria or scenarios; cells are not numerical measurements. Components: 25% degradation; 50% degradation; 75% degradation; Short outage; Long outage; Recovery assumptions.
+
+### 06. Graph retrieval and simulator
+
+![GraphSimAI: Graph retrieval and simulator](docs/graphics/google-ads/06-evaluation.svg)
+
+**Concept and architecture.** Graph evidence and numerical assumptions are separate inputs.
+
+**How to read it.** Branches represent separate inputs or analyses that must be reconciled at the downstream stage. Components: Scenario query; Retrieve paths; Validate assumptions; Deterministic simulator; Evaluator.
+
+### 07. Google source mapping
+
+![GraphSimAI: Google source mapping](docs/graphics/google-ads/07-use-case.svg)
+
+**Concept and architecture.** No access to Google internal infrastructure is assumed.
+
+**How to read it.** The rows separate source inputs from proposed normalization and analysis outputs. Components: Ads aggregate KPIs; Cloud Monitoring service metrics; BigQuery time series; Explicit entity mapping; Weighted graph snapshot; Scenario output.
+
+### 08. Governed change plan
+
+![GraphSimAI: Governed change plan](docs/graphics/google-ads/08-cloud-deployment.svg)
+
+**Concept and architecture.** Review does not execute a live infrastructure or Ads change.
+
+**How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Scenario result; Evidence review; Risk and policy; Independent reviewer; Manual change queue.
+
+### 09. Dependency uncertainty
+
+![GraphSimAI: Dependency uncertainty](docs/graphics/google-ads/09-domain-controls.svg)
+
+**Concept and architecture.** Document unknowns and sensitivity; avoid presenting modeled effects as causal.
+
+**How to read it.** Compare the distinct criteria or scenarios; cells are not numerical measurements. Components: Edge weight bounds; Unknown dependency; Concurrent disruption; Measurement lag; Nonlinear response; Confidence limits.
+
+### 10. Simulation regression
+
+![GraphSimAI: Simulation regression](docs/graphics/google-ads/10-domain-validation.svg)
+
+**Concept and architecture.** Validate conservation and deterministic replay under documented graph semantics.
+
+**How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Zero perturbation; Single edge fixture; Multiple paths; Cycle / bounds test; Audit replay.
