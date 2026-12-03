@@ -170,3 +170,9 @@ python -m examples.run_scenario
 ```
 
 The supplied local verification report records actual execution in the authoring environment. Native LangGraph parity is skipped if unavailable. The GitHub Actions workflow installs native dependencies and runs it; CI has not been executed here. PostgreSQL, Neo4j, live LLM/MCP, Docker and browser E2E tests require external runtime verification. See `docs/OPERATIONS.md` for production readiness work. Dependency ranges are not a fully resolved lockfile.
+
+## Google Ads applicability — proposed reference design
+
+![Google Ads dependency simulation: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+
+Model hypothetical tracking or delivery failures; results depend on explicit assumptions. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
