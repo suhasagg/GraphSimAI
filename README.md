@@ -4,6 +4,24 @@
 
 GraphSim models an organization as a directed dependency graph, retrieves relevant evidence, evaluates explicit what-if interventions, and produces auditable recommendations. It is a production-oriented reference implementation, not a certified or deployed enterprise platform.
 
+## Visual overview
+
+![GraphSim AI multi-agent architecture](docs/graphics/architecture.svg)
+
+### Example scenario: Kafka degradation
+
+The following visuals use the recorded [sample simulation result](examples/sample_result.json) and [demo dependency graph](graphsim/demo.py): 50% Kafka degradation for two hours.
+
+![Scenario metrics and service disruption chart](docs/graphics/scenario-metrics.svg)
+
+![Weighted dependency impact graph](docs/graphics/dependency-impact.svg)
+
+### Counterfactual sensitivity
+
+![Counterfactual revenue loss sensitivity](docs/graphics/simulation-sensitivity.svg)
+
+The static sensitivity plot illustrates the same sample model. Run the included dashboard for interactive scenario editing. These are assumption-based estimates, not calibrated forecasts.
+
 ## Run in five minutes
 
 ### Local mode (SQLite, no LLM or Neo4j required)
@@ -139,6 +157,10 @@ After installing `requirements.txt` and running the API, configure a trusted MCP
 Run from the repository or install the module on the host's Python path. Tools expose inventory, recent scenario runs and prior results, not writes. Keep the key in host secret storage.
 
 ## Validation
+
+![Local verification results](docs/graphics/verification.svg)
+
+See the [historical verification report](docs/VERIFICATION.md) for scope and limitations.
 
 ```bash
 python -m pytest -q
