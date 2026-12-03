@@ -424,3 +424,83 @@ Independent proposed adaptations; no live Meta integration, official affiliation
 **Expected outputs, failure handling and validation:** No automatic rollback or bid adjustment; test stale and duplicate reviews.
 
 Official references: [Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [Meta developer docs](https://developers.facebook.com/docs/).
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Azure infrastructure dependency what-if simulation.** Reuse models.py, store.py, retrieval.py, simulation.py, workflow.py and policy.py. Azure inventory and telemetry provide scoped evidence; simulation edge coefficients remain explicit assumptions.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Azure service dependency projection
+
+![GraphSimAI: Azure service dependency projection](docs/graphics/microsoft-azure/01-azure-service-dependency-projection.svg)
+
+**Concept and step-by-step workflow:** Construct reviewed typed dependencies between Azure-hosted services and business metrics. Attach source revision and explicit modeled influence units to each edge.
+
+**Diagram reading guide:** Application gateway → Container service; Container service → Cache; Container service → Database; Cache → Business metric; Database → Business metric. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing graph schema and import adapter with Azure resource IDs, keeping Neo4j/SQLite or existing persistence unchanged.
+
+**Expected outputs, failure handling and validation:** Validate cycles, weights and endpoint identities; resource containment does not prove runtime dependency.
+
+### 02. Capacity disruption intervention
+
+![GraphSimAI: Capacity disruption intervention](docs/graphics/microsoft-azure/02-capacity-disruption-intervention.svg)
+
+**Concept and step-by-step workflow:** Specify hypothetical degradation fraction or latency perturbation, pin graph and compile structured input. Do not let model invent numerical coefficients.
+
+**Diagram reading guide:** Target resource → Severity and duration; Severity and duration → Pinned topology; Pinned topology → Typed intervention; Typed intervention → Simulation. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse simulation.py explicit intervention contract; add Azure service scenario types with defined units and parameter provenance.
+
+**Expected outputs, failure handling and validation:** Reject unsupported resource or range; no actual load or fault injected.
+
+### 03. Multi-path impact propagation
+
+![GraphSimAI: Multi-path impact propagation](docs/graphics/microsoft-azure/03-multi-path-impact-propagation.svg)
+
+**Concept and step-by-step workflow:** Propagate explicit weights along dependency paths, combine shared effects according to model aggregation rules, preserve uncertainty and avoid double counting.
+
+**Diagram reading guide:** Database degradation → API latency impact; Database degradation → Queue delay impact; API latency impact → Shared downstream effect; Queue delay impact → Shared downstream effect; Shared downstream effect → Modeled report. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse existing deterministic propagation; add Azure-specific scenario fixtures and units for latency, capacity and delay.
+
+**Expected outputs, failure handling and validation:** Test diamond topology, zero perturbation and bounded cycles; no empirical outage forecast.
+
+### 04. Telemetry calibration boundary
+
+![GraphSimAI: Telemetry calibration boundary](docs/graphics/microsoft-azure/04-telemetry-calibration-boundary.svg)
+
+**Concept and step-by-step workflow:** Distinguish observed metric associations from causal estimates, approve coefficients only with documented assumptions or validated experiment, version all inputs.
+
+**Diagram reading guide:** Azure Monitor observations → Assumption review; Approved experiment data → Assumption review; Assumption review → Versioned parameters; Versioned parameters → Model inputs. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Add read-only telemetry adapter and parameter review contract before simulation, retaining existing retrieval/graph logic.
+
+**Expected outputs, failure handling and validation:** Missing evidence remains hypothetical; no claim of learned internal Azure service behavior.
+
+### 05. Scenario comparison and review
+
+![GraphSimAI: Scenario comparison and review](docs/graphics/microsoft-azure/05-scenario-comparison-and-review.svg)
+
+**Concept and step-by-step workflow:** Run alternative hypothetical disruptions using same baseline and specified weights, compare downstream impacts and constraint violations, review assumptions.
+
+**Diagram reading guide:** Pinned baseline → Zone failure hypothesis; Pinned baseline → Capacity reduction hypothesis; Zone failure hypothesis → Compare model outputs; Capacity reduction hypothesis → Compare model outputs; Compare model outputs → Manual review. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse scenario history and policy.py; add Azure architecture scenario labels and manual decision export.
+
+**Expected outputs, failure handling and validation:** No automated failover or deployment; test replay and stale review.
+
+### 06. Simulation reliability validation
+
+![GraphSimAI: Simulation reliability validation](docs/graphics/microsoft-azure/06-simulation-reliability-validation.svg)
+
+**Concept and step-by-step workflow:** Compare exact synthetic results and sensitivity ranges, verify deterministic replay and graph traversal limits independently of optional LLM text.
+
+**Diagram reading guide:** Golden topology → Single-edge fixture; Golden topology → Shared-path fixture; Golden topology → Recovery scenario; Single-edge fixture → Invariant report; Shared-path fixture → Invariant report; Recovery scenario → Invariant report. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend current tests with mocked Azure inventory and telemetry; use existing store revision and approval controls.
+
+**Expected outputs, failure handling and validation:** No measured Azure reliability or revenue impact; numerical assumptions fully disclosed.
+
+References: [Azure Resource Graph](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview) · [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
