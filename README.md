@@ -584,3 +584,83 @@ Independent adaptation designs; no internal Amazon architecture, live access, de
 **Expected outputs, failure handling and validation:** No actual availability improvement or AWS benchmark claimed.
 
 References: [Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) · [Neptune Analytics](https://docs.aws.amazon.com/neptune-analytics/latest/userguide/what-is-neptune-analytics.html) · [AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Streaming capacity and failure what-if modeling.** Reuse graphsim/demo.py, typed weighted dependencies, deterministic propagation and governed scenario review. Treat all service coefficients as explicit assumptions.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Playback dependency model
+
+![GraphSimAI: Playback dependency model](docs/graphics/netflix/01-playback-dependency-model.svg)
+
+**Concept and step-by-step architecture:** Model reviewed dependencies between startup control plane, origin and caching layers; define weight units and separate structural dependency from quantified effect.
+
+**Diagram reading guide:** Client session → Control-plane service; Control-plane service → Manifest origin; Control-plane service → Cache path; Manifest origin → QoE metric; Cache path → QoE metric. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend existing graph schema with fictional streaming services and playback metric nodes; reuse scenario inputs and snapshot versioning.
+
+**Expected outputs, failure handling and validation:** Validate edge direction and units; no inferred Netflix internal network.
+
+### 02. Cache degradation intervention
+
+![GraphSimAI: Cache degradation intervention](docs/graphics/netflix/02-cache-degradation-intervention.svg)
+
+**Concept and step-by-step architecture:** Specify hypothetical cache degradation, duration and origin headroom, compile scenario and propagate only supplied coefficients. No real cache traffic generated.
+
+**Diagram reading guide:** Pinned topology → Cache hit-rate assumption; Pinned topology → Origin capacity assumption; Cache hit-rate assumption → Typed intervention; Origin capacity assumption → Typed intervention; Typed intervention → Simulation. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse deterministic simulation; add explicit cache/latency parameters and units, keep numeric assumptions outside LLM.
+
+**Expected outputs, failure handling and validation:** Test zero degradation and invalid range; no calibrated outage forecast.
+
+### 03. Shared origin capacity propagation
+
+![GraphSimAI: Shared origin capacity propagation](docs/graphics/netflix/03-shared-origin-capacity-propagation.svg)
+
+**Concept and step-by-step architecture:** Propagate along weighted paths and combine shared downstream influence under explicit aggregation rule; prevent duplicate counting of sessions.
+
+**Diagram reading guide:** Origin slowdown → Playback path A; Origin slowdown → Playback path B; Playback path A → Shared downstream QoE; Playback path B → Shared downstream QoE; Shared downstream QoE → Modeled impact. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse propagation engine and scenario evaluator; add diamond-topology synthetic fixture and explicit aggregation semantics.
+
+**Expected outputs, failure handling and validation:** Test zero perturbation, bounded cycles and shared dependencies; result conditional.
+
+### 04. Live-event demand stress test
+
+![GraphSimAI: Live-event demand stress test](docs/graphics/netflix/04-live-event-demand-stress-test.svg)
+
+**Concept and step-by-step architecture:** Compare hypothetical demand levels with same topology and stated capacity/queue model, inspect modeled latency and constraint violations; no claim of real live event forecasting.
+
+**Diagram reading guide:** Baseline demand → Moderate surge; Baseline demand → High surge; Moderate surge → Capacity and queue assumptions; High surge → Capacity and queue assumptions; Capacity and queue assumptions → Sensitivity report. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend scenario model with bounded demand and capacity coefficients, document any new queue model before relying on it.
+
+**Expected outputs, failure handling and validation:** Reject unsupported units and distinguish modeled delay from measured playback.
+
+### 05. Regional failover alternatives
+
+![GraphSimAI: Regional failover alternatives](docs/graphics/netflix/05-regional-failover-alternatives.svg)
+
+**Concept and step-by-step architecture:** Simulate alternatives under explicit traffic conservation and spare-capacity assumptions, evaluate risks before independent review.
+
+**Diagram reading guide:** Pinned region model → No intervention; Pinned region model → Shift traffic proposal; No intervention → Capacity checks; Shift traffic proposal → Capacity checks; Capacity checks → Compared consequences. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse scenario comparison and policy review; introduce region resource references and manual proposal only.
+
+**Expected outputs, failure handling and validation:** No automated traffic shift or live cloud action; test capacity violations.
+
+### 06. Simulation assumption governance
+
+![GraphSimAI: Simulation assumption governance](docs/graphics/netflix/06-simulation-assumption-governance.svg)
+
+**Concept and step-by-step architecture:** Keep observations separate from coefficients, replay deterministic result and review uncertainty; record exact version of model and assumptions.
+
+**Diagram reading guide:** Observed synthetic telemetry → Replay and sensitivity; Approved coefficients → Replay and sensitivity; Replay and sensitivity → Independent decision; Independent decision → Versioned export. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse graph history and approval ledger; add source lineage for parameter revisions and synthetic playback metrics.
+
+**Expected outputs, failure handling and validation:** No actual Netflix performance claim; test stale version and deterministic replay.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/from-silos-to-service-topology-why-netflix-built-a-real-time-service-map-0165ba13a7bc). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
