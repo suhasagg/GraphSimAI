@@ -1,0 +1,351 @@
+{
+  "scenario": {
+    "question": "What if Kafka degrades by 50% for two hours?",
+    "changes": [
+      {
+        "entity_id": "kafka",
+        "operation": "degrade",
+        "disruption": 0.5,
+        "monthly_cost_delta": 0.0
+      }
+    ],
+    "hours": 2.0,
+    "as_of": null
+  },
+  "plan": [
+    "retrieve evidence",
+    "simulate dependencies",
+    "evaluate financial and operational impact",
+    "validate and apply policy"
+  ],
+  "attempts": 1,
+  "retrieval": {
+    "seeds": [
+      "kafka",
+      "payments"
+    ],
+    "entities": [
+      {
+        "id": "kafka",
+        "name": "Kafka event backbone",
+        "kind": "queue",
+        "source": "demo://inventory/kafka",
+        "distance": 0
+      },
+      {
+        "id": "payments",
+        "name": "Payment service",
+        "kind": "service",
+        "source": "demo://inventory/payments",
+        "distance": 0
+      },
+      {
+        "id": "checkout",
+        "name": "Checkout revenue workflow",
+        "kind": "workflow",
+        "source": "demo://inventory/checkout",
+        "distance": 1
+      },
+      {
+        "id": "orders",
+        "name": "Order service",
+        "kind": "service",
+        "source": "demo://inventory/orders",
+        "distance": 1
+      },
+      {
+        "id": "region-a",
+        "name": "Primary cloud region",
+        "kind": "region",
+        "source": "demo://inventory/region-a",
+        "distance": 1
+      },
+      {
+        "id": "warehouse",
+        "name": "Analytics warehouse",
+        "kind": "database",
+        "source": "demo://inventory/warehouse",
+        "distance": 1
+      },
+      {
+        "id": "catalog",
+        "name": "Product catalog",
+        "kind": "service",
+        "source": "demo://inventory/catalog",
+        "distance": 2
+      },
+      {
+        "id": "fulfillment",
+        "name": "Fulfillment workflow",
+        "kind": "workflow",
+        "source": "demo://inventory/fulfillment",
+        "distance": 2
+      },
+      {
+        "id": "notifications",
+        "name": "Notifications",
+        "kind": "service",
+        "source": "demo://inventory/notifications",
+        "distance": 2
+      },
+      {
+        "id": "carrier",
+        "name": "External carrier",
+        "kind": "supplier",
+        "source": "demo://inventory/carrier",
+        "distance": 3
+      }
+    ],
+    "relations": [
+      {
+        "source": "orders",
+        "target": "kafka",
+        "kind": "DEPENDS_ON",
+        "propagation": 0.9,
+        "evidence": "demo://dependency/orders/kafka"
+      },
+      {
+        "source": "payments",
+        "target": "kafka",
+        "kind": "DEPENDS_ON",
+        "propagation": 0.7,
+        "evidence": "demo://dependency/payments/kafka"
+      },
+      {
+        "source": "checkout",
+        "target": "orders",
+        "kind": "DEPENDS_ON",
+        "propagation": 0.95,
+        "evidence": "demo://dependency/checkout/orders"
+      },
+      {
+        "source": "checkout",
+        "target": "payments",
+        "kind": "DEPENDS_ON",
+        "propagation": 0.98,
+        "evidence": "demo://dependency/checkout/payments"
+      },
+      {
+        "source": "notifications",
+        "target": "orders",
+        "kind": "DEPENDS_ON",
+        "propagation": 0.5,
+        "evidence": "demo://dependency/notifications/orders"
+      },
+      {
+        "source": "warehouse",
+        "target": "kafka",
+        "kind": "DEPENDS_ON",
+        "propagation": 0.6,
+        "evidence": "demo://dependency/warehouse/kafka"
+      },
+      {
+        "source": "checkout",
+        "target": "catalog",
+        "kind": "DEPENDS_ON",
+        "propagation": 0.4,
+        "evidence": "demo://dependency/checkout/catalog"
+      },
+      {
+        "source": "kafka",
+        "target": "region-a",
+        "kind": "DEPENDS_ON",
+        "propagation": 0.9,
+        "evidence": "demo://dependency/kafka/region-a"
+      },
+      {
+        "source": "fulfillment",
+        "target": "orders",
+        "kind": "DEPENDS_ON",
+        "propagation": 0.8,
+        "evidence": "demo://dependency/fulfillment/orders"
+      },
+      {
+        "source": "fulfillment",
+        "target": "carrier",
+        "kind": "DEPENDS_ON",
+        "propagation": 0.9,
+        "evidence": "demo://dependency/fulfillment/carrier"
+      }
+    ],
+    "method": "lexical_hash_vector+bounded_graph_traversal"
+  },
+  "simulation": {
+    "impacts": [
+      {
+        "entity_id": "kafka",
+        "name": "Kafka event backbone",
+        "kind": "queue",
+        "disruption": 0.5,
+        "criticality": 0.95,
+        "estimated_revenue_loss": 0.0,
+        "path": [
+          "kafka"
+        ],
+        "evidence": [
+          "demo://inventory/kafka"
+        ]
+      },
+      {
+        "entity_id": "orders",
+        "name": "Order service",
+        "kind": "service",
+        "disruption": 0.45,
+        "criticality": 0.9,
+        "estimated_revenue_loss": 0.0,
+        "path": [
+          "kafka",
+          "orders"
+        ],
+        "evidence": [
+          "demo://inventory/kafka",
+          "demo://inventory/orders",
+          "demo://dependency/orders/kafka"
+        ]
+      },
+      {
+        "entity_id": "checkout",
+        "name": "Checkout revenue workflow",
+        "kind": "workflow",
+        "disruption": 0.4275,
+        "criticality": 1.0,
+        "estimated_revenue_loss": 15390.0,
+        "path": [
+          "kafka",
+          "orders",
+          "checkout"
+        ],
+        "evidence": [
+          "demo://inventory/kafka",
+          "demo://inventory/orders",
+          "demo://inventory/checkout",
+          "demo://dependency/orders/kafka",
+          "demo://dependency/checkout/orders"
+        ]
+      },
+      {
+        "entity_id": "fulfillment",
+        "name": "Fulfillment workflow",
+        "kind": "workflow",
+        "disruption": 0.36,
+        "criticality": 0.8,
+        "estimated_revenue_loss": 0.0,
+        "path": [
+          "kafka",
+          "orders",
+          "fulfillment"
+        ],
+        "evidence": [
+          "demo://inventory/kafka",
+          "demo://inventory/orders",
+          "demo://inventory/fulfillment",
+          "demo://dependency/orders/kafka",
+          "demo://dependency/fulfillment/orders"
+        ]
+      },
+      {
+        "entity_id": "payments",
+        "name": "Payment service",
+        "kind": "service",
+        "disruption": 0.35,
+        "criticality": 1.0,
+        "estimated_revenue_loss": 0.0,
+        "path": [
+          "kafka",
+          "payments"
+        ],
+        "evidence": [
+          "demo://inventory/kafka",
+          "demo://inventory/payments",
+          "demo://dependency/payments/kafka"
+        ]
+      },
+      {
+        "entity_id": "warehouse",
+        "name": "Analytics warehouse",
+        "kind": "database",
+        "disruption": 0.3,
+        "criticality": 0.5,
+        "estimated_revenue_loss": 0.0,
+        "path": [
+          "kafka",
+          "warehouse"
+        ],
+        "evidence": [
+          "demo://inventory/kafka",
+          "demo://inventory/warehouse",
+          "demo://dependency/warehouse/kafka"
+        ]
+      },
+      {
+        "entity_id": "notifications",
+        "name": "Notifications",
+        "kind": "service",
+        "disruption": 0.225,
+        "criticality": 0.4,
+        "estimated_revenue_loss": 0.0,
+        "path": [
+          "kafka",
+          "orders",
+          "notifications"
+        ],
+        "evidence": [
+          "demo://inventory/kafka",
+          "demo://inventory/orders",
+          "demo://inventory/notifications",
+          "demo://dependency/orders/kafka",
+          "demo://dependency/notifications/orders"
+        ]
+      }
+    ],
+    "hours": 2.0,
+    "model": "max-product-v1",
+    "assumptions": [
+      "Dependency strength is a user-supplied fraction, not a probability.",
+      "Alternative paths use the strongest impact, not additive probabilities.",
+      "Revenue loss is linear; revenue streams must be non-overlapping.",
+      "Cost deltas are supplied by the analyst, not inferred.",
+      "No recovery dynamics or empirical calibration."
+    ],
+    "total_entities": 10
+  },
+  "financial": {
+    "currency": "USD",
+    "baseline_monthly_cost": 11400.0,
+    "monthly_cost_delta": 0.0,
+    "projected_monthly_cost": 11400.0,
+    "annual_cost_delta": 0.0,
+    "estimated_revenue_loss": 15390.0
+  },
+  "risk": {
+    "score": 0.475,
+    "level": "medium",
+    "affected_entities": 7,
+    "critical_entities": [
+      "kafka"
+    ]
+  },
+  "evaluation": {
+    "passed": true,
+    "errors": [],
+    "checks": [
+      "path provenance",
+      "impact bounds",
+      "financial reconciliation",
+      "deterministic replay"
+    ]
+  },
+  "policy": {
+    "allowed": true,
+    "reasons": [],
+    "requires_independent_approval": true,
+    "external_execution": false,
+    "loss_limit_usd": 100000.0
+  },
+  "recommendation": "7 affected entities; medium risk; estimated revenue loss $15,390.00; monthly cost change $0.00. Independent review required before queuing a manual change plan.",
+  "advisory": {
+    "mode": "not_configured",
+    "actions": []
+  },
+  "engine": "local"
+}
