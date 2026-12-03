@@ -175,6 +175,12 @@ The supplied local verification report records actual execution in the authoring
 
 Advertising dependency impact simulator. Existing weighted enterprise dependency graph and explicit what-if interventions; proposed advertising measurement scenario extension. The ten diagrams below are independent conceptual proposals; they do not claim Google integration, deployment, measured results or affiliation.
 
+### Adaptation strategy for the current repository
+
+Reuse models.py, store.py, retrieval.py, simulation.py, workflow.py and policy.py. Add Google reporting inputs and advertiser-managed measurement dependencies as a separate adapter; explicit propagation coefficients remain hypothetical unless calibrated.
+
+Google integration references: [Google Ads reporting](https://developers.google.com/google-ads/api/docs/reporting/uireports) · [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1) · [Merchant API](https://developers.google.com/merchant/api/guides/products/overview). These are proposed adapter contracts; live data access and field compatibility must be validated separately.
+
 ### 01. Weighted impact graph
 
 ![GraphSimAI: Weighted impact graph](docs/graphics/google-ads/01-system-architecture.svg)
@@ -182,6 +188,12 @@ Advertising dependency impact simulator. Existing weighted enterprise dependency
 **Concept and architecture.** Weights are supplied assumptions, not fitted Google Ads causal coefficients.
 
 **How to read it.** Nodes represent domain entities; links are proposed dependencies or associations. Components: Event collector; Conversion processing; Campaign reports; Budget planning; Business dashboard; Revenue estimate.
+
+**Step-by-step workflow:** Create a directed graph from tracking services through conversion processing to reporting, planning and business metrics. Store source-qualified edges and explicit influence weights, not inferred causal coefficients.
+
+**How to adapt the current repository:** Extend models.py with advertising dependency types and use store.py revision snapshots; existing retrieval.py can discover related paths.
+
+**Outputs, failure handling and validation:** Validate endpoints, weights, cycles and units; label assumed weights and preserve source provenance.
 
 ### 02. Intervention compiler
 
@@ -191,6 +203,12 @@ Advertising dependency impact simulator. Existing weighted enterprise dependency
 
 **How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Service degradation; Magnitude and duration; Pinned graph revision; Propagation parameters; Scenario request.
 
+**Step-by-step workflow:** Specify service, severity, start and duration, pin graph revision, validate ranges and compile into a typed intervention. Prevent prose alone from setting numeric values.
+
+**How to adapt the current repository:** Reuse simulation.py's structured intervention contract and existing optional LLM proposal validation; add tracking degradation and reporting lag scenario types only after tests.
+
+**Outputs, failure handling and validation:** Reject unknown nodes, invalid durations and out-of-range magnitudes; produce a reproducible scenario identifier.
+
 ### 03. Propagation and accumulation
 
 ![GraphSimAI: Propagation and accumulation](docs/graphics/google-ads/03-agent-workflow.svg)
@@ -198,6 +216,12 @@ Advertising dependency impact simulator. Existing weighted enterprise dependency
 **Concept and architecture.** Avoid double counting dependent paths; use documented aggregation assumptions.
 
 **How to read it.** Branches represent separate inputs or analyses that must be reconciled at the downstream stage. Components: Tracking degradation; Direct conversion effect; Reporting delay; Modeled total impact.
+
+**Step-by-step workflow:** Propagate direct effects along weighted dependencies, combine paths using documented aggregation rules and calculate downstream modeled metrics. Account for shared paths without naive repeated summation.
+
+**How to adapt the current repository:** Reuse simulation.py's propagation/finance logic; define domain-specific effect units and explicit delay versus loss semantics before introducing Ads metrics.
+
+**Outputs, failure handling and validation:** Verify single-edge, diamond and bounded-cycle fixtures; ensure reported totals follow the documented model.
 
 ### 04. Time-window sensitivity
 
@@ -207,6 +231,12 @@ Advertising dependency impact simulator. Existing weighted enterprise dependency
 
 **How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Baseline window; Start degradation; Sustained impact; Recovery; Post-window totals.
 
+**Step-by-step workflow:** Set baseline, intervention and recovery windows. Apply time-dependent effect assumptions, distinguish delayed reporting from persistent loss, compare totals across windows.
+
+**How to adapt the current repository:** Extend simulation inputs with advertiser-side reporting latency and time-bucket mapping; keep existing scenario engine deterministic.
+
+**Outputs, failure handling and validation:** Test zero duration, delayed catch-up, long outage and recovery assumptions; label loss estimates conditional.
+
 ### 05. Scenario comparison matrix
 
 ![GraphSimAI: Scenario comparison matrix](docs/graphics/google-ads/05-governance.svg)
@@ -214,6 +244,12 @@ Advertising dependency impact simulator. Existing weighted enterprise dependency
 **Concept and architecture.** Hypothetical sensitivity grid, not observed loss or calibrated prediction.
 
 **How to read it.** Compare the distinct criteria or scenarios; cells are not numerical measurements. Components: 25% degradation; 50% degradation; 75% degradation; Short outage; Long outage; Recovery assumptions.
+
+**Step-by-step workflow:** Construct a grid of severity, duration and recovery assumptions; run the same pinned snapshot for each scenario and compare modeled downstream impacts.
+
+**How to adapt the current repository:** Reuse scenario evaluation and store history; add a sweep wrapper that records each explicit intervention and output, rather than a new graph engine.
+
+**Outputs, failure handling and validation:** Check monotonicity only where model assumptions imply it, and ensure each row has a reproducible input digest.
 
 ### 06. Graph retrieval and simulator
 
@@ -223,6 +259,12 @@ Advertising dependency impact simulator. Existing weighted enterprise dependency
 
 **How to read it.** Branches represent separate inputs or analyses that must be reconciled at the downstream stage. Components: Scenario query; Retrieve paths; Validate assumptions; Deterministic simulator; Evaluator.
 
+**Step-by-step workflow:** Retrieve bounded relevant graph paths and source evidence, independently validate numeric assumptions, join and simulate, then replay outputs through the evaluator.
+
+**How to adapt the current repository:** Reuse workflow.py specialist branches and simulation.py deterministic engine. Source metadata informs scenario context, not automatic weight learning.
+
+**Outputs, failure handling and validation:** Test unsupported paths and altered parameters; reject invalid evidence and prevent optional LLM text from altering numeric results.
+
 ### 07. Google source mapping
 
 ![GraphSimAI: Google source mapping](docs/graphics/google-ads/07-use-case.svg)
@@ -230,6 +272,12 @@ Advertising dependency impact simulator. Existing weighted enterprise dependency
 **Concept and architecture.** No access to Google internal infrastructure is assumed.
 
 **How to read it.** The rows separate source inputs from proposed normalization and analysis outputs. Components: Ads aggregate KPIs; Cloud Monitoring service metrics; BigQuery time series; Explicit entity mapping; Weighted graph snapshot; Scenario output.
+
+**Step-by-step workflow:** Fetch Ads campaign-level aggregates, approved BigQuery time series and advertiser-side Cloud Monitoring data. Map stable account/service IDs and units into graph nodes and snapshots.
+
+**How to adapt the current repository:** Add a proposed Google adapter alongside neo4j_adapter.py rather than substitute it for graph persistence. Maintain explicit source mapping and time alignment.
+
+**Outputs, failure handling and validation:** Reconcile aggregate values and missing periods; do not infer private Google operational dependencies.
 
 ### 08. Governed change plan
 
@@ -239,6 +287,12 @@ Advertising dependency impact simulator. Existing weighted enterprise dependency
 
 **How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Scenario result; Evidence review; Risk and policy; Independent reviewer; Manual change queue.
 
+**Step-by-step workflow:** Store scenario output and evidence, evaluate policy and proposed mitigation, require independent review tied to current revision, then queue manual handoff.
+
+**How to adapt the current repository:** Reuse policy.py and store.py review/outbox controls. Add advertising change-plan metadata but no Google mutate execution.
+
+**Outputs, failure handling and validation:** Test denied role, stale revision and duplicate queue request; approval only creates reviewed manual proposal.
+
 ### 09. Dependency uncertainty
 
 ![GraphSimAI: Dependency uncertainty](docs/graphics/google-ads/09-domain-controls.svg)
@@ -247,6 +301,12 @@ Advertising dependency impact simulator. Existing weighted enterprise dependency
 
 **How to read it.** Compare the distinct criteria or scenarios; cells are not numerical measurements. Components: Edge weight bounds; Unknown dependency; Concurrent disruption; Measurement lag; Nonlinear response; Confidence limits.
 
+**Step-by-step workflow:** Identify uncertain edge weights, concurrent outages, lag and nonlinear response. Sweep explicit bounds and present outcome ranges and unsupported assumptions.
+
+**How to adapt the current repository:** Extend scenario input contract with parameter ranges and separate evidence quality annotations; don't label model variance as calibrated confidence.
+
+**Outputs, failure handling and validation:** Verify bound ordering, worst-case scenario traceability and no claims of causal certainty.
+
 ### 10. Simulation regression
 
 ![GraphSimAI: Simulation regression](docs/graphics/google-ads/10-domain-validation.svg)
@@ -254,3 +314,10 @@ Advertising dependency impact simulator. Existing weighted enterprise dependency
 **Concept and architecture.** Validate conservation and deterministic replay under documented graph semantics.
 
 **How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Zero perturbation; Single edge fixture; Multiple paths; Cycle / bounds test; Audit replay.
+
+**Step-by-step workflow:** Run zero intervention, one-edge propagation, multi-path fixture, cycle bounds and audit replay; compare exact or tolerance-defined results.
+
+**How to adapt the current repository:** Extend tests with synthetic tracking pipelines and mock Ads reports; compare local/native workflow parity where supported.
+
+**Outputs, failure handling and validation:** Gate on deterministic replay, bounded traversal, correct units and policy checks; no live revenue loss is verified.
+
